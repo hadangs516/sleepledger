@@ -10,7 +10,12 @@
   .row { display: flex; gap: 14px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.08); font-size: 13.5px; }
   .ok { color: #0f5b4a; }
   .bad { color: #b3261e; font-weight: 700; }
-  #sum { margin-top: 18px; font-size: 15px; }
+  .verdict { display:flex; gap:18px; align-items:center; margin:6px 0 22px; padding:14px 16px; border:1px solid rgba(0,0,0,.18); background:#fbf7ee; }
+  .stamp { font-family: ui-monospace, monospace; font-size:13px; letter-spacing:.14em; padding:6px 10px; border:2px solid; border-radius:3px; transform:rotate(-5deg); }
+  .stamp.ok { color:#0f5b4a; border-color:#0f5b4a; }
+  .stamp.bad { color:#b3261e; border-color:#b3261e; }
+  .verdict b { font-size:17px; }
+  .verdict .meta { font-size:12px; color:#4b4f4c; margin-top:3px; }
   a { color: #0f5b4a; }
 </style>
 </head>
@@ -18,8 +23,8 @@
 <h1>SLEEPLEDGER / MODEL TESTS</h1>
 <p style="font-size:13px;color:#4b4f4c">Every assertion below runs against <code>js/model.js</code> in your browser. No network, no build step.<br>
 <a href="./index.html">← back to the passbook</a></p>
+<div id="top"></div>
 <div id="out"></div>
-<div id="sum"></div>
 <script type="module">
 import {
   parseTime, toTime, sleepMinutes, buildLedger, fmtClock, planRepayment,
@@ -85,8 +90,11 @@ t("median of [60, 120, 90] is 90", median([60, 120, 90]) === 90);
 t("circular gap 23:50→00:20 is 30 min", circularGap(1430, 20) === 30);
 t("fmtClock(-465) is −7:45", fmtClock(-465) === "\u22127:45", fmtClock(-465));
 
-document.getElementById("sum").innerHTML =
-  `<b class="${fail ? "bad" : "ok"}">${pass} passed, ${fail} failed</b> — ${new Date().toLocaleString()}`;
+const stamp = fail ? "FAILED" : "ALL PASS";
+document.getElementById("top").innerHTML =
+  `<div class="verdict"><span class="stamp ${fail ? "bad" : "ok"}">${stamp}</span>
+    <div><b>${pass} assertions passed, ${fail} failed</b>
+    <div class="meta">js/model.js · run ${new Date().toLocaleTimeString()} · no network, no build step</div></div></div>`;
 </script>
 </body>
 </html>

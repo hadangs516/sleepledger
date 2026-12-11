@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "You slept six hours a night all week. Here is what that costs.",
+   "audio": 10.944,
+   "start": 3.6,
+   "end": 17.144
+  },
+  {
+   "id": "s2",
+   "caption": "Every night is a line in a passbook, not a graph.",
+   "audio": 21.576,
+   "start": 17.144,
+   "end": 44.32
+  },
+  {
+   "id": "s3",
+   "caption": "The curve is a two-process sleep model, not a mood ring.",
+   "audio": 14.808,
+   "start": 44.32,
+   "end": 62.528
+  },
+  {
+   "id": "s4",
+   "caption": "The plan tells you the truth, then what it would take.",
+   "audio": 15.336,
+   "start": 62.528,
+   "end": 84.664
+  },
+  {
+   "id": "s5",
+   "caption": "Caffeine does not remove the debt. It hides the pressure.",
+   "audio": 12.72,
+   "start": 84.664,
+   "end": 101.784
+  },
+  {
+   "id": "s6",
+   "caption": "No account. No server. The models are open.",
+   "audio": 10.392,
+   "start": 101.784,
+   "end": 115.776
+  }
+ ],
+ "total": 118.776
+}

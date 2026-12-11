@@ -1,2 +1,6 @@
 .DS_Store
 shot-*.png
+video/raw/
+video/frames/
+video/overlays/
+*.webm

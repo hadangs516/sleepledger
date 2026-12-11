@@ -316,6 +316,12 @@ function renderPlan() {
     v.innerHTML = `This leaves <b>${fmtClock(-plan.finalDebt)}</b> on the books, and the pace would finish on night <b>${nightsAtPace ?? "120+"}</b>. To clear it in ${state.days} nights you would need <b>${need} min</b> more sleep a night than this plan — the honest fallback is two long recovery nights, not one heroic one.`;
   }
 
+  // paint the filled part of each slider
+  document.querySelectorAll('input[type="range"]').forEach((r) => {
+    const pct = ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min))) * 100;
+    r.style.background = `linear-gradient(to right, var(--green) 0 ${pct}%, rgba(23,25,26,.14) ${pct}% 100%)`;
+  });
+
   // projected alertness on the deadline morning
   const w = windows(todayISO());
   const base = 0;
