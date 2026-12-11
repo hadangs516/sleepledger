@@ -1,0 +1,14 @@
+{
+  "name": "SleepLedger — the passbook for sleep debt",
+  "short_name": "SleepLedger",
+  "description": "Keep the books on sleep: deposits, withdrawals, interest, an alertness forecast, a repayment plan and a caffeine curfew.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ece0",
+  "theme_color": "#f2ece0",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SleepLedger — the passbook for sleep debt</title>
+<meta name="description" content="SleepLedger turns sleep debt into a passbook: deposits, withdrawals, interest, an alertness forecast built on the two-process model, a repayment plan, and a caffeine curfew." />
+<meta name="theme-color" content="#f2ece0" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rail">
+    <div class="brand">
+      <b>SLEEP</b><span>LEDGER</span>
+      <em>잠 통장 · keep the books on sleep</em>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#passbook">Passbook</a>
+      <a href="#alertness">Alertness</a>
+      <a href="#repay">Repayment</a>
+      <a href="#caffeine">Caffeine</a>
+    </nav>
+    <div class="privacy">No account, no server. Your nights stay in this browser.</div>
+  </header>
+
+  <main>
+    <!-- ── passbook ─────────────────────────────────────────── -->
+    <section id="passbook" class="hero" aria-labelledby="pb-h">
+      <div class="passbook">
+        <div class="pb-head">
+          <div class="pb-title" id="pb-h">
+            SLEEP PASSBOOK
+            <small>수면 원장 · account of one sleeper</small>
+          </div>
+          <div class="pb-no" id="pbNo">no. 2026-12</div>
+        </div>
+
+        <div class="balance">
+          <div class="eyebrow">Balance — sleep owed to yourself</div>
+          <div class="figure negative" id="balance">−0:00 <sup>h : m</sup></div>
+          <div class="sub">
+            <span>Interest <b id="interest">+0:00</b></span>
+            <span>Nights on record <b id="nights">0</b></span>
+            <span>Nightly need <b id="needOut">9:00</b></span>
+          </div>
+          <div class="stamp" id="stamp">적자</div>
+        </div>
+
+        <div class="verdict" id="verdict">Add one night to open the account.</div>
+
+        <div class="ledger">
+          <table>
+            <caption class="sr-only" style="position:absolute;left:-9999px">Nightly sleep entries</caption>
+            <thead>
+              <tr>
+                <th scope="col">Night</th>
+                <th scope="col">Bed</th>
+                <th scope="col">Wake</th>
+                <th scope="col">Slept</th>
+                <th scope="col">Deposit / withdrawal</th>
+                <th scope="col">Balance</th>
+                <th scope="col"><span style="position:absolute;left:-9999px">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+
+        <form class="entry" id="entryForm" autocomplete="off">
+          <label class="f">Night of
+            <input type="date" id="fDate" required />
+          </label>
+          <label class="f">Bedtime
+            <input type="time" id="fBed" value="01:00" required />
+          </label>
+          <label class="f">Wake
+            <input type="time" id="fWake" value="07:00" required />
+          </label>
+          <button type="submit">Record night</button>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h3>HOW THIS LEDGER WORKS</h3>
+        <ul class="mini-list">
+          <li><span>Under your need</span><b>full withdrawal</b></li>
+          <li><span>Over your need</span><b>½ repaid</b></li>
+          <li><span>Bedtime drift &gt; 90 m</span><b>interest</b></li>
+          <li><span>Recovery is partial</span><b>by design</b></li>
+        </ul>
+        <p style="margin-top:12px">A Saturday lie-in repays only half of what a school week took. That gap is why the balance keeps sliding — and why the plan below starts from the balance, not from good intentions.</p>
+        <p style="margin-top:10px"><span class="why" title="Adolescents need 8–10 h; 9 h is the midpoint used by the US National Sleep Foundation for teenagers.">Need</span> is set for a 16-year-old (9 h). Change it under Repayment.</p>
+      </aside>
+    </section>
+
+    <!-- ── alertness ────────────────────────────────────────── -->
+    <section id="alertness" aria-labelledby="al-h">
+      <div class="sec-head">
+        <h2 id="al-h">ALERTNESS</h2>
+        <span class="ko">각성도 예보</span>
+        <span class="hint">Process S (homeostatic) + Process C (circadian) → one curve</span>
+      </div>
+      <div class="chart-card">
+        <svg id="alertChart" viewBox="0 0 900 320" role="img" aria-labelledby="al-h"></svg>
+        <div class="readout">
+          <div class="r"><span>Now</span><b id="nowScore">—</b><em id="nowWord">—</em></div>
+          <div class="r"><span>Lowest point in the next 24 h</span><b id="lowScore">—</b><em id="lowTime">—</em></div>
+          <div class="r"><span>Mean during class (08:30–16:00)</span><b id="classScore">—</b><em>school hours shaded</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── repayment ────────────────────────────────────────── -->
+    <section id="repay" aria-labelledby="rp-h">
+      <div class="sec-head">
+        <h2 id="rp-h">REPAYMENT PLAN</h2>
+        <span class="ko">상환 계획</span>
+        <span class="hint">The smallest change that clears the balance before the date you pick</span>
+      </div>
+      <div class="plan-grid">
+        <div class="card controls">
+          <div class="control">
+            <label for="need">Nightly need <b id="needVal">9h 00m</b></label>
+            <input type="range" id="need" min="420" max="600" step="15" value="540" />
+          </div>
+          <div class="control">
+            <label for="days">Nights until the deadline <b id="daysVal">5</b></label>
+            <input type="range" id="days" min="1" max="14" step="1" value="5" />
+          </div>
+          <div class="control">
+            <label for="shift">Earlier bedtime each night <b id="shiftVal">45m</b></label>
+            <input type="range" id="shift" min="0" max="120" step="10" value="45" />
+          </div>
+          <div class="control">
+            <label>Afternoon nap</label>
+            <div class="seg" role="group" aria-label="Nap length">
+              <button type="button" data-nap="none" aria-pressed="true">None</button>
+              <button type="button" data-nap="short" aria-pressed="false">20 min</button>
+              <button type="button" data-nap="long" aria-pressed="false">90 min</button>
+            </div>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--ink-soft)">A 20-minute nap repays ~15 min; 90 minutes repays ~60. Naps after 16:00 borrow from tonight.</p>
+        </div>
+
+        <div class="plan-out" id="planOut">
+          <div class="label">Balance on the morning of the deadline</div>
+          <div class="big" id="planDebt">−0:00</div>
+          <div style="font-size:13px;opacity:.8" id="planVerdict">—</div>
+          <table>
+            <thead>
+              <tr><th scope="col">Night</th><th scope="col">Repaid</th><th scope="col">Balance</th></tr>
+            </thead>
+            <tbody id="planRows"></tbody>
+          </table>
+          <div class="note" id="planNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── caffeine ─────────────────────────────────────────── -->
+    <section id="caffeine" aria-labelledby="cf-h">
+      <div class="sec-head">
+        <h2 id="cf-h">CAFFEINE CURFEW</h2>
+        <span class="ko">카페인 커퓨</span>
+        <span class="hint">Half-life 5 h · absorption lag 30 min · 50 mg left at bedtime is the line</span>
+      </div>
+      <div class="plan-grid">
+        <div class="card">
+          <h3>LOG WHAT YOU DRANK</h3>
+          <div class="drinks" id="drinkButtons"></div>
+          <ul class="dose-list" id="doseList"></ul>
+          <p style="margin:0;font-size:12.5px;color:var(--ink-soft)" id="cafLine"></p>
+        </div>
+        <div class="card">
+          <h3>WHAT IS STILL IN YOUR BLOOD</h3>
+          <svg id="cafChart" viewBox="0 0 520 240" role="img" aria-label="Caffeine remaining over time"></svg>
+          <div class="verdict" id="cafVerdict" style="margin-top:10px">Add a drink to see your curfew.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="models">
+        <span>Ledger: partial-repayment rule</span>
+        <span>Alertness: Borbély two-process model (τ<sub>w</sub> 18.2 h, τ<sub>s</sub> 4.2 h)</span>
+        <span>Caffeine: one-compartment, t½ 5 h</span>
+        <span>All computation on this device</span>
+      </div>
+      <p style="margin:0">An estimate for planning, not a medical device. If sleep problems persist, talk to a clinician. Built by a high-school student for GenHacks 2026; AI assistants were used and are listed in the README. <button class="ghost" id="reset" type="button" style="padding:3px 9px;font-size:11px;margin-left:6px">Reset to the sample week</button></p>
+    </footer>
+  </main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
