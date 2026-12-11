@@ -2,7 +2,7 @@
 
 **A sleep tracker that stops pretending a Saturday lie-in pays back a school week.**
 
-Live app: **https://hadangs516.github.io/sleepledger/** · Model tests: **/tests.html**
+Live app: **https://hadangs516.github.io/sleepledger/** · Model tests: **/tests.html** · Demo (1:58): **https://youtu.be/cpRLEp9uL-s**
 
 SleepLedger treats sleep like a bank account. Every night is a deposit or a withdrawal
 against the sleep you actually need; the running balance is your sleep debt, late bedtimes
