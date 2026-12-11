@@ -71,7 +71,8 @@ assumption, and see the answer move.
 
 * The ledger's ½ repayment and the 90-minute drift threshold are *choices*, visible in
   `js/model.js`, not laws of nature. The README says so, and so does the UI.
-* Default need is 8 h with a slider to 10 h; a 16-year-old is nudged to 9 h in the sidebar.
+* Default need is 8 h with a slider to 10 h; the sidebar says teenagers are usually advised 8–10 h
+  and points at the slider, rather than deciding for you.
 * Tested on the sample week that ships with the app, not on real users. No claims about sleep
   outcomes are made anywhere in the product.
 
@@ -80,8 +81,8 @@ assumption, and see the answer move.
 * Vanilla JavaScript (ES modules), hand-written SVG charts, one CSS file. No framework, no build
   step, no dependencies at runtime.
 * `js/model.js` is pure functions so it can be tested in the browser: open **`/tests.html`** —
-  22 assertions covering time math, ledger rules, repayment, the caffeine curve, the circadian
-  phase and the plan engine.
+  25 assertions covering time math, ledger rules (including bedtimes that straddle midnight),
+  repayment, the caffeine curve, the circadian phase and the plan engine.
 * Fonts are self-hosted (Inter variable + VT323) so the page renders identically offline.
 * Service worker + web manifest for offline install.
 
@@ -89,11 +90,13 @@ assumption, and see the answer move.
 
 Built by **한지유 (Jiyu Han)**, a 16-year-old high-school student in Pohang, South Korea.
 AI coding assistants (OpenAI Codex-style coding agents and Anthropic Claude) were used to
-pair-program the CSS, the SVG chart scaffolding and this README's editing. The product
-decisions — the passbook metaphor, the ½-repayment rule, what to *refuse* to show, the
-"honest route" framing of the repayment plan — are the author's. Judges who want to check
-that the model is real can open `js/model.js` and `tests.html`; every number on screen is
-reproducible from those two files.
+pair-program the CSS, the SVG chart scaffolding and this README's editing. The demo video's
+narration is synthesized speech (the `edge-tts` Microsoft neural voice `en-US-AndrewNeural`),
+scripted by the author and generated, not recorded by a human; the on-screen session it shows
+is a real recorded browser session. The product decisions — the passbook metaphor, the
+½-repayment rule, what to *refuse* to show, the "honest route" framing of the repayment plan —
+are the author's. Judges who want to check that the model is real can open `js/model.js` and
+`tests.html`; every number on screen is reproducible from those two files.
 
 ## Run it
 

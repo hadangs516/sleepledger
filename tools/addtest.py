@@ -1,6 +1,7 @@
 import functools, http.server, socketserver, threading, time
 from playwright.sync_api import sync_playwright
-ROOT="/workspace/work/p290-sleepledger"; st={"p":0}
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); st={"p":0}
 def serve():
     h=functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     socketserver.TCPServer.allow_reuse_address=True

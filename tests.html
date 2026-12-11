@@ -90,6 +90,21 @@ t("median of [60, 120, 90] is 90", median([60, 120, 90]) === 90);
 t("circular gap 23:50→00:20 is 30 min", circularGap(1430, 20) === 30);
 t("fmtClock(-465) is −7:45", fmtClock(-465) === "\u22127:45", fmtClock(-465));
 
+// Bedtimes straddling midnight: the median must be taken on a noon-based clock.
+const wrap = buildLedger([
+  { date: "2026-12-01", bed: 1380, wake: 420 },  // 23:00 → 07:00
+  { date: "2026-12-02", bed: 1390, wake: 420 },  // 23:10 → 07:00
+  { date: "2026-12-03", bed: 40, wake: 420 },    // 00:40 → 07:00
+], 480);
+t("median bedtime across midnight is 23:10", wrap.medianBed === 1390, toTime(wrap.medianBed));
+t("a 00:40 bedtime is not charged a 23-hour drift", wrap.rows[2].interest === 0, wrap.rows[2].interest + "m");
+const lateNight = buildLedger([
+  { date: "2026-12-01", bed: 1380, wake: 420 },
+  { date: "2026-12-02", bed: 1380, wake: 420 },
+  { date: "2026-12-03", bed: 120, wake: 540 },   // 02:00 → 09:00, 170 min late
+], 480);
+t("drift past 90 min still charges interest", lateNight.rows[2].interest > 0, lateNight.rows[2].interest + "m");
+
 const stamp = fail ? "FAILED" : "ALL PASS";
 document.getElementById("top").innerHTML =
   `<div class="verdict"><span class="stamp ${fail ? "bad" : "ok"}">${stamp}</span>

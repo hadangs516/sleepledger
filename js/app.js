@@ -137,9 +137,13 @@ function renderPassbook() {
       if (fastest) bits.push(`Two hours earlier plus a 90-minute nap does it in <b>${fastest}</b>.`);
     }
     if (rows.length >= 3 && medianBed != null) {
-      const drift = rows[rows.length - 1].bed - medianBed;
-      if (Math.abs(drift) >= 30)
-        bits.push(`Last night you went to bed ${Math.abs(Math.round(drift))} min ${drift > 0 ? "later" : "earlier"} than your median — the ledger charged interest for drift past 90 min.`);
+      let drift = rows[rows.length - 1].bed - medianBed;
+      if (drift > DAY / 2) drift -= DAY;
+      if (drift < -DAY / 2) drift += DAY;
+      if (Math.abs(drift) >= 30) {
+        const line = `Last night you went to bed ${Math.abs(Math.round(drift))} min ${drift > 0 ? "later" : "earlier"} than your median.`;
+        bits.push(Math.abs(drift) > 90 ? `${line} That is past 90 min, so the ledger charged interest for the drift.` : line);
+      }
     }
     v.innerHTML = bits.join(" ");
   }

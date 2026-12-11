@@ -2,7 +2,7 @@
 import json, os, subprocess, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = "/workspace/work/p290-sleepledger"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "video")
 W, H = 1280, 800
 APP_H = 720
@@ -11,9 +11,9 @@ INK = (23, 25, 26)
 GREEN = (15, 91, 74)
 SOFT = (75, 79, 76)
 
-FB = "/workspace/Pretendard-Bold.otf"
-FR = "/workspace/Pretendard-Regular.otf"
-FS = "/workspace/Pretendard-SemiBold.otf"
+FB = os.environ.get("FONT_BOLD", "Pretendard-Bold.otf")
+FR = os.environ.get("FONT_REGULAR", "Pretendard-Regular.otf")
+FS = os.environ.get("FONT_SEMIBOLD", "Pretendard-SemiBold.otf")
 
 tl = json.load(open(f"{OUT}/timeline.json"))
 scenes = tl["scenes"]

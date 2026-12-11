@@ -1,6 +1,7 @@
 import functools, http.server, socketserver, threading, time
 from playwright.sync_api import sync_playwright
-ROOT="/workspace/work/p290-sleepledger"; st={"p":0}
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); st={"p":0}
 def serve():
     h=functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     socketserver.TCPServer.allow_reuse_address=True
@@ -26,6 +27,6 @@ with sync_playwright() as p:
     pg.click("#entryForm button[type=submit]"); pg.wait_for_timeout(500)
     print("balance after new night:", pg.inner_text("#balance"))
     print("rows:", len(pg.query_selector_all("#ledgerBody tr")))
-    pg.screenshot(path="work/p290-sleepledger/shot-caffeine.png", clip={"x":0,"y":1280,"width":1280,"height":560})
+    pg.screenshot(path="shot-caffeine.png", clip={"x":0,"y":1280,"width":1280,"height":560})
     print("ERRS:", errs)
     b.close()

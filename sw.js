@@ -1,5 +1,5 @@
 /* SleepLedger service worker — app shell only. Nothing is uploaded anywhere. */
-const CACHE = "sleepledger-v1";
+const CACHE = "sleepledger-v2";
 const SHELL = [
   "./", "./index.html", "./css/style.css", "./js/app.js", "./js/model.js",
   "./manifest.webmanifest", "./icons/icon.svg", "./tests.html"

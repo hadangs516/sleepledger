@@ -1,7 +1,7 @@
 """Record the SleepLedger demo: a real Chromium session, driven in sync with the narration."""
 import functools, http.server, socketserver, threading, time, os, json, subprocess
 
-ROOT = "/workspace/work/p290-sleepledger"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "video")
 PORT = 8111
 

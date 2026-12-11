@@ -83,8 +83,11 @@ export function median(xs) {
  */
 export function buildLedger(entries, needMin = DEFAULT_NEED_MIN) {
   const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
-  const bedtimes = sorted.map((e) => e.bed);
-  const med = median(bedtimes);
+  // Bedtimes sit on both sides of midnight, so the median is taken on a
+  // clock that starts at noon: 23:50 and 00:10 are 20 minutes apart, not 1420.
+  const noonOf = (m) => ((m - 720) % DAY + DAY) % DAY;
+  const medNoon = median(sorted.map((e) => noonOf(e.bed)));
+  const med = medNoon == null ? null : (medNoon + 720) % DAY;
   let debt = 0; // owed minutes, never negative
   const rows = [];
   for (const e of sorted) {
